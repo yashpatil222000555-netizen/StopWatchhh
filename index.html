@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description"
+        content="A minimal, clean stopwatch application with intuitive controls and lap time tracking.">
+    <title>Stopwatch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Stopwatch Dial -->
+            <section class="stopwatch-section" aria-label="Stopwatch Display">
+                <div class="stopwatch-dial">
+                    <div class="dial-outer-ring"></div>
+                    <div class="dial-inner">
+                        <div class="time-display" id="timeDisplay">
+                            <span class="time-primary" id="timePrimary">00:00</span>
+                            <span class="time-milliseconds" id="timeMilliseconds">.00</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Action Buttons -->
+            <section class="controls-section" aria-label="Stopwatch Controls">
+                <div class="controls-row">
+                    <button class="btn btn-secondary" id="resetBtn" aria-label="Reset stopwatch" disabled>
+                        Reset
+                    </button>
+                    <button class="btn btn-primary" id="startPauseBtn" aria-label="Start stopwatch">
+                        <span id="startPauseText">Start</span>
+                    </button>
+                    <button class="btn btn-secondary" id="lapBtn" aria-label="Record lap time" disabled>
+                        Lap
+                    </button>
+                </div>
+            </section>
+
+            <!-- Lap Times Section -->
+            <section class="laps-section" id="lapsSection" aria-label="Lap Times">
+                <div class="laps-container">
+                    <div class="laps-header" id="lapsHeader">
+                        <span class="laps-title">Laps</span>
+                        <button class="btn-clear" id="clearLapsBtn" aria-label="Clear all laps">
+                            Clear
+                        </button>
+                    </div>
+                    <ul class="laps-list" id="lapsList">
+                        <!-- Lap items will be inserted here -->
+                    </ul>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav" aria-label="Main navigation">
+            <button class="nav-item" id="navAlarm" aria-label="Alarm">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+                    <path
+                        d="M12 22C14.7614 22 17 19.7614 17 17C17 14.2386 14.7614 12 12 12C9.23858 12 7 14.2386 7 17C7 19.7614 9.23858 22 12 22Z"
+                        stroke="currentColor" stroke-width="2" />
+                    <path d="M12 14V17L14 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    <path d="M5 5L7.5 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    <path d="M19 5L16.5 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    <path d="M12 2V4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    <path d="M4 12H2" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    <path d="M22 12H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <span class="nav-label">Alarm</span>
+            </button>
+            <button class="nav-item" id="navClock" aria-label="Clock">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+                    <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <span class="nav-label">Clock</span>
+            </button>
+            <button class="nav-item active" id="navStopwatch" aria-label="Stopwatch">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="2" />
+                    <path d="M12 9V13L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    <path d="M9 2H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    <path d="M12 2V4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <span class="nav-label">Stopwatch</span>
+            </button>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

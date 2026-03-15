@@ -1,0 +1,519 @@
+/* =====================================================
+   STOPWATCH - Minimal Black & White Design
+   Based on Design Specification
+   ===================================================== */
+
+/* CSS Custom Properties (Design Tokens) */
+:root {
+    /* Color Palette */
+    --color-background: #FFFFFF;
+    --color-primary: #000000;
+    --color-secondary-ring: #B0B0B0;
+    --color-text-primary: #000000;
+    --color-text-secondary: #666666;
+    --color-text-inverse: #FFFFFF;
+
+    /* Typography */
+    --font-family: 'Roboto', sans-serif;
+    --font-size-time: 40px;
+    --font-size-time-ms: 24px;
+    --font-size-button: 16px;
+    --font-size-label: 14px;
+    --font-size-nav: 12px;
+    --font-weight-medium: 500;
+    --font-weight-bold: 700;
+
+    /* Spacing */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --spacing-xxl: 48px;
+
+    /* Dimensions */
+    --dial-size: 260px;
+    --dial-inner-size: 220px;
+    --button-height: 48px;
+    --button-min-width: 100px;
+    --icon-size: 24px;
+    --nav-height: 64px;
+
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-pill: 24px;
+    --radius-full: 50%;
+
+    /* Shadows */
+    --shadow-dial: 0 4px 20px rgba(0, 0, 0, 0.15);
+    --shadow-button: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-base: 250ms ease;
+}
+
+/* Reset & Base Styles */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font-family);
+    background: var(--color-background);
+    color: var(--color-text-primary);
+    min-height: 100vh;
+    min-height: 100dvh;
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* App Container */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    max-width: 480px;
+    margin: 0 auto;
+    background: var(--color-background);
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-lg);
+    padding-bottom: calc(var(--nav-height) + var(--spacing-lg));
+}
+
+/* =====================================================
+   STOPWATCH DIAL
+   ===================================================== */
+.stopwatch-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-xl) 0;
+    flex-shrink: 0;
+}
+
+.stopwatch-dial {
+    position: relative;
+    width: var(--dial-size);
+    height: var(--dial-size);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dial-outer-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-full);
+    border: 3px solid var(--color-secondary-ring);
+}
+
+.dial-inner {
+    width: var(--dial-inner-size);
+    height: var(--dial-inner-size);
+    background: var(--color-primary);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-dial);
+    z-index: 1;
+}
+
+.time-display {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    color: var(--color-text-inverse);
+}
+
+.time-primary {
+    font-size: var(--font-size-time);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 2px;
+    font-variant-numeric: tabular-nums;
+}
+
+.time-milliseconds {
+    font-size: var(--font-size-time-ms);
+    font-weight: var(--font-weight-medium);
+    opacity: 0.8;
+    font-variant-numeric: tabular-nums;
+}
+
+/* =====================================================
+   CONTROL BUTTONS
+   ===================================================== */
+.controls-section {
+    padding: var(--spacing-lg) 0;
+    flex-shrink: 0;
+}
+
+.controls-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--button-height);
+    min-width: var(--button-min-width);
+    padding: 0 var(--spacing-lg);
+    border: none;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-family);
+    font-size: var(--font-size-button);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.btn:active {
+    transform: scale(0.96);
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Primary Button (Start/Pause) */
+.btn-primary {
+    background: var(--color-primary);
+    color: var(--color-text-inverse);
+    min-width: 120px;
+    box-shadow: var(--shadow-button);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #1a1a1a;
+}
+
+.btn-primary:active:not(:disabled) {
+    background: #333333;
+}
+
+.btn-primary.running {
+    background: var(--color-text-secondary);
+}
+
+/* Secondary Button (Reset/Lap) */
+.btn-secondary {
+    background: transparent;
+    color: var(--color-text-primary);
+    border: 2px solid var(--color-primary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.btn-secondary:active:not(:disabled) {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+/* =====================================================
+   LAPS SECTION
+   ===================================================== */
+.laps-section {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.laps-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.laps-header {
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    margin-bottom: var(--spacing-sm);
+}
+
+.laps-header.visible {
+    display: flex;
+}
+
+.laps-title {
+    font-size: var(--font-size-button);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+}
+
+.btn-clear {
+    background: transparent;
+    border: none;
+    color: var(--color-text-secondary);
+    font-family: var(--font-family);
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-fast);
+}
+
+.btn-clear:hover {
+    color: var(--color-text-primary);
+    background: rgba(0, 0, 0, 0.05);
+}
+
+/* Laps List */
+.laps-list {
+    list-style: none;
+    flex: 1;
+    overflow-y: auto;
+    padding-right: var(--spacing-xs);
+}
+
+.lap-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-md) 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    animation: slideIn 0.2s ease backwards;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+}
+
+.lap-item:last-child {
+    border-bottom: none;
+}
+
+.lap-info {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.lap-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: var(--color-primary);
+    color: var(--color-text-inverse);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-medium);
+}
+
+.lap-label {
+    font-size: var(--font-size-button);
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-medium);
+}
+
+.lap-times {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.lap-time {
+    font-size: var(--font-size-button);
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-primary);
+}
+
+.lap-time.fastest {
+    color: #2E7D32;
+}
+
+.lap-time.slowest {
+    color: #C62828;
+}
+
+.lap-total {
+    font-size: var(--font-size-label);
+    color: var(--color-text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Empty State */
+.laps-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100px;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-label);
+}
+
+/* =====================================================
+   BOTTOM NAVIGATION
+   ===================================================== */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--nav-height);
+    background: var(--color-background);
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-xxl);
+    padding: 0 var(--spacing-lg);
+    z-index: 100;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    background: transparent;
+    border: none;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    padding: var(--spacing-sm);
+    min-width: 64px;
+    transition: all var(--transition-fast);
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.nav-item:hover {
+    color: var(--color-text-primary);
+}
+
+.nav-item.active {
+    color: var(--color-primary);
+}
+
+.nav-icon {
+    width: var(--icon-size);
+    height: var(--icon-size);
+}
+
+.nav-item.active .nav-icon {
+    stroke-width: 2.5;
+}
+
+.nav-label {
+    font-size: var(--font-size-nav);
+    font-weight: var(--font-weight-medium);
+}
+
+/* =====================================================
+   SCROLLBAR STYLING
+   ===================================================== */
+.laps-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.laps-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.laps-list::-webkit-scrollbar-thumb {
+    background: var(--color-secondary-ring);
+    border-radius: 2px;
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN
+   ===================================================== */
+@media (max-width: 360px) {
+    :root {
+        --dial-size: 220px;
+        --dial-inner-size: 180px;
+        --font-size-time: 32px;
+        --font-size-time-ms: 20px;
+    }
+
+    .controls-row {
+        gap: var(--spacing-sm);
+    }
+
+    .btn {
+        min-width: 80px;
+        padding: 0 var(--spacing-md);
+    }
+
+    .btn-primary {
+        min-width: 100px;
+    }
+}
+
+@media (min-width: 481px) {
+    .app-container {
+        border-left: 1px solid rgba(0, 0, 0, 0.08);
+        border-right: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .bottom-nav {
+        max-width: 480px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+/* Large screens - add more vertical spacing */
+@media (min-height: 800px) {
+    .stopwatch-section {
+        padding: var(--spacing-xxl) 0;
+    }
+
+    .controls-section {
+        padding: var(--spacing-xl) 0;
+    }
+}
+
+/* Accessibility - Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
